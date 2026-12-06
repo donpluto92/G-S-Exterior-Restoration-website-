@@ -356,6 +356,13 @@
   text-shadow: 0 2px 4px rgba(0,0,0,0.55);
 }
 
+/* The strip's heading kept the dark-green color from the light theme,
+   which is unreadable on the dark strip - gold to match the theme. */
+#services .reveal.mt-12 h3 {
+  color: oklch(0.84 0.105 76) !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
 /* Gold headings get the same heavy embossed vibe as the reference. */
 #about h2,
 #contact h2 {
