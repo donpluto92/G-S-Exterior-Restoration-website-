@@ -359,3 +359,9 @@
     box-shadow: 0 4px 12px rgba(201, 168, 76, 0.6);
   }
 }
+
+/* Anchor navigation: when a nav link scrolls to a section, leave room at
+   the top so the section heading lands in view instead of above it. */
+section[id] {
+  scroll-margin-top: 96px;
+}
