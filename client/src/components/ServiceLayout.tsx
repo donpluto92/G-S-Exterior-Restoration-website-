@@ -104,17 +104,16 @@ export default function ServiceLayout({
         />
         <div className="container relative z-10">
           <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <Link href="/">
-              <a
-                className="inline-flex items-center gap-2 text-xs tracking-widest uppercase transition-opacity hover:opacity-100 opacity-70"
-                style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
-                  fontWeight: 600,
-                  color: "oklch(0.72 0.12 75)",
-                }}
-              >
-                <ArrowLeft size={14} /> Back to Home
-              </a>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xs tracking-widest uppercase transition-opacity hover:opacity-100 opacity-70"
+              style={{
+                fontFamily: "'Barlow Condensed', sans-serif",
+                fontWeight: 600,
+                color: "oklch(0.72 0.12 75)",
+              }}
+            >
+              <ArrowLeft size={14} /> Back to Home
             </Link>
             <div
               className="inline-block text-xs tracking-widest uppercase px-3 py-1 rounded-full border"
@@ -410,30 +409,30 @@ export default function ServiceLayout({
           </p>
           <div className="flex flex-wrap gap-3">
             {relatedServices.map(s => (
-              <Link key={s.href} href={s.href}>
-                <a
-                  className="px-4 py-2 rounded border text-sm transition-colors duration-200"
-                  style={{
-                    fontFamily: "'Barlow Condensed', sans-serif",
-                    fontWeight: 600,
-                    borderColor: "oklch(0.35 0.08 155)",
-                    color: "oklch(0.80 0.025 80)",
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor =
-                      "oklch(0.72 0.12 75)";
-                    (e.currentTarget as HTMLElement).style.color =
-                      "oklch(0.72 0.12 75)";
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor =
-                      "oklch(0.35 0.08 155)";
-                    (e.currentTarget as HTMLElement).style.color =
-                      "oklch(0.80 0.025 80)";
-                  }}
-                >
-                  {s.title}
-                </a>
+              <Link
+                key={s.href}
+                href={s.href}
+                className="px-4 py-2 rounded border text-sm transition-colors duration-200"
+                style={{
+                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontWeight: 600,
+                  borderColor: "oklch(0.35 0.08 155)",
+                  color: "oklch(0.80 0.025 80)",
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "oklch(0.72 0.12 75)";
+                  (e.currentTarget as HTMLElement).style.color =
+                    "oklch(0.72 0.12 75)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "oklch(0.35 0.08 155)";
+                  (e.currentTarget as HTMLElement).style.color =
+                    "oklch(0.80 0.025 80)";
+                }}
+              >
+                {s.title}
               </Link>
             ))}
           </div>

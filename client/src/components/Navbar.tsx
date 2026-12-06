@@ -2,7 +2,8 @@
    Design: Sticky dark-green nav with gold accents, compresses on scroll
    Font: Barlow Condensed for nav items, Playfair Display for logo text
 */
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
+import { Link, useLocation } from "wouter";
 import { Camera, Phone, Menu, X } from "lucide-react";
 import { LanguageToggle } from "./LanguageToggle";
 
@@ -17,7 +18,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Home", href: "#home" },
+    { label: "Home", href: "/" },
     { label: "Services", href: "#services" },
     { label: "Photo Quote", href: "#estimator" },
     { label: "Booking", href: "/booking" },
@@ -25,18 +26,19 @@ export default function Navbar() {
     { label: "Contact", href: "#contact" },
   ];
 
-  const scrollTo = (href: string) => {
+  const [location] = useLocation();
+
+  // Section links are real anchors to `/#section`. On the homepage we
+  // smooth-scroll in place; from any other page the browser loads the
+  // homepage with the hash and App's HashScroll lands on the section.
+  const goToSection = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     setMenuOpen(false);
-    if (href.startsWith("/")) {
-      window.location.href = href;
-      return;
-    }
+    if (location !== "/") return;
     const el = document.querySelector(href);
     if (el) {
+      e.preventDefault();
       el.scrollIntoView({ behavior: "smooth" });
-      return;
     }
-    window.location.href = `/${href}`;
   };
 
   return (
@@ -51,22 +53,23 @@ export default function Navbar() {
     >
       <div className="container flex items-center justify-between">
         {/* Logo */}
-        <button
-          onClick={() => scrollTo("#home")}
+        <Link
+          href="/"
           className="flex items-center group"
+          aria-label="G&S Exterior Restoration LLC - home"
         >
           <img
             src="/images/gs-logo.png"
             alt="G&S Exterior Restoration LLC"
             className="h-32 w-auto object-contain"
           />
-        </button>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-5 xl:flex">
           {navLinks.map(link =>
             link.href.startsWith("/") ? (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="text-base tracking-widest uppercase transition-colors duration-200 hover:opacity-100"
@@ -78,11 +81,12 @@ export default function Navbar() {
                 }}
               >
                 {link.label}
-              </a>
+              </Link>
             ) : (
-              <button
+              <a
                 key={link.label}
-                onClick={() => scrollTo(link.href)}
+                href={`/${link.href}`}
+                onClick={e => goToSection(e, link.href)}
                 className="text-base tracking-widest uppercase transition-colors duration-200 hover:opacity-100"
                 style={{
                   fontFamily: "'Barlow Condensed', sans-serif",
@@ -92,7 +96,7 @@ export default function Navbar() {
                 }}
               >
                 {link.label}
-              </button>
+              </a>
             )
           )}
         </nav>
@@ -108,13 +112,14 @@ export default function Navbar() {
             <Phone size={15} />
             (314) 467-0332
           </a>
-          <button
-            onClick={() => scrollTo("#estimator")}
+          <a
+            href="/#estimator"
+            onClick={e => goToSection(e, "#estimator")}
             className="btn-gold rounded flex items-center gap-2"
           >
             <Camera size={15} />
             Request Photo Quote
-          </button>
+          </a>
         </div>
 
         {/* Mobile hamburger */}
@@ -151,7 +156,7 @@ export default function Navbar() {
         <div className="container py-4 flex flex-col gap-4">
           {navLinks.map(link =>
             link.href.startsWith("/") ? (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
@@ -164,11 +169,12 @@ export default function Navbar() {
                 }}
               >
                 {link.label}
-              </a>
+              </Link>
             ) : (
-              <button
+              <a
                 key={link.label}
-                onClick={() => scrollTo(link.href)}
+                href={`/${link.href}`}
+                onClick={e => goToSection(e, link.href)}
                 className="border-b py-2 text-left text-lg uppercase tracking-widest"
                 style={{
                   fontFamily: "'Barlow Condensed', sans-serif",
@@ -178,19 +184,20 @@ export default function Navbar() {
                 }}
               >
                 {link.label}
-              </button>
+              </a>
             )
           )}
           <div className="py-2">
             <LanguageToggle />
           </div>
-          <button
-            onClick={() => scrollTo("#estimator")}
+          <a
+            href="/#estimator"
+            onClick={e => goToSection(e, "#estimator")}
             className="btn-gold rounded text-center mt-2"
           >
             <Camera size={15} className="inline mr-2" />
             Request Photo Quote
-          </button>
+          </a>
           <a
             href="tel:3144670332"
             className="btn-outline-gold rounded text-center"
