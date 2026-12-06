@@ -32,12 +32,21 @@ export default function Navbar() {
   // smooth-scroll in place; from any other page the browser loads the
   // homepage with the hash and App's HashScroll lands on the section.
   const goToSection = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const menuWasOpen = menuOpen;
     setMenuOpen(false);
     if (location !== "/") return;
     const el = document.querySelector(href);
     if (el) {
       e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth" });
+      // The mobile menu sits in the page flow, so closing it shifts every
+      // section up. If it was open, wait for the collapse to finish before
+      // scrolling, or the scroll lands where the section was while the
+      // menu was open and the heading ends up above the viewport.
+      if (menuWasOpen) {
+        window.setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 350);
+      } else {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
