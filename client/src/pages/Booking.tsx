@@ -110,13 +110,12 @@ export default function Booking() {
             }}
           />
           <div className="container relative z-10">
-            <Link href="/">
-              <a
-                className="mb-8 inline-flex items-center gap-2 text-xs uppercase tracking-widest opacity-80 transition hover:opacity-100"
-                style={{ color: "oklch(0.82 0.10 75)" }}
-              >
-                <ArrowLeft size={14} /> {copy.back}
-              </a>
+            <Link
+              href="/"
+              className="mb-8 inline-flex items-center gap-2 text-xs uppercase tracking-widest opacity-80 transition hover:opacity-100"
+              style={{ color: "oklch(0.82 0.10 75)" }}
+            >
+              <ArrowLeft size={14} /> {copy.back}
             </Link>
 
             <div className="max-w-3xl">
@@ -302,8 +301,8 @@ export default function Booking() {
                 >
                   (314) 467-0332
                 </a>
-                <Link href="/">
-                  <a className="text-white/80 hover:text-white">Home</a>
+                <Link href="/" className="text-white/80 hover:text-white">
+                  Home
                 </Link>
               </div>
             </div>

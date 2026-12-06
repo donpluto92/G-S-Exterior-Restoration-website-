@@ -1019,13 +1019,12 @@ export default function HomePage() {
                     >
                       Mexico, Missouri
                     </div>
-                    <Link href="/service-areas">
-                      <a
-                        className="mt-1 block text-xs underline-offset-4 hover:underline"
-                        style={{ color: "oklch(0.72 0.12 75)" }}
-                      >
-                        Check out-of-town project availability
-                      </a>
+                    <Link
+                      href="/service-areas"
+                      className="mt-1 block text-xs underline-offset-4 hover:underline"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    >
+                      Check out-of-town project availability
                     </Link>
                   </div>
                 </div>
@@ -1107,11 +1106,12 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <Link href="/booking">
-                <a className="btn-gold block rounded-sm text-center">
-                  <Clock size={15} className="mr-2 inline" />
-                  View On-Site Estimate Times
-                </a>
+              <Link
+                href="/booking"
+                className="btn-gold block rounded-sm text-center"
+              >
+                <Clock size={15} className="mr-2 inline" />
+                View On-Site Estimate Times
               </Link>
 
               <div

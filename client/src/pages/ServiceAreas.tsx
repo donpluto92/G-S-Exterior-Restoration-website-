@@ -90,17 +90,16 @@ export default function ServiceAreas() {
           }}
         />
         <div className="container relative z-10">
-          <Link href="/">
-            <a
-              className="inline-flex items-center gap-2 text-xs tracking-widest uppercase mb-6 opacity-70 hover:opacity-100 transition-opacity"
-              style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontWeight: 600,
-                color: "oklch(0.72 0.12 75)",
-              }}
-            >
-              <ArrowLeft size={14} /> Back to Home
-            </a>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs tracking-widest uppercase mb-6 opacity-70 hover:opacity-100 transition-opacity"
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontWeight: 600,
+              color: "oklch(0.72 0.12 75)",
+            }}
+          >
+            <ArrowLeft size={14} /> Back to Home
           </Link>
           <div
             className="inline-flex items-center gap-2 text-xs tracking-widest uppercase mb-4 px-3 py-1 rounded-full border"
@@ -257,23 +256,24 @@ export default function ServiceAreas() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {services.map((s, i) => (
-              <Link key={s.href} href={s.href}>
-                <a
-                  className="reveal flex items-center gap-3 p-4 rounded-lg border transition-colors duration-200 group"
-                  style={{
-                    transitionDelay: `${i * 70}ms`,
-                    backgroundColor: "oklch(0.20 0.06 155)",
-                    borderColor: "oklch(0.35 0.08 155)",
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor =
-                      "oklch(0.72 0.12 75)";
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor =
-                      "oklch(0.35 0.08 155)";
-                  }}
-                >
+              <Link
+                key={s.href}
+                href={s.href}
+                className="reveal flex items-center gap-3 p-4 rounded-lg border transition-colors duration-200 group"
+                style={{
+                  transitionDelay: `${i * 70}ms`,
+                  backgroundColor: "oklch(0.20 0.06 155)",
+                  borderColor: "oklch(0.35 0.08 155)",
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "oklch(0.72 0.12 75)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "oklch(0.35 0.08 155)";
+                }}
+              >
                   <CheckCircle
                     size={16}
                     style={{ color: "oklch(0.72 0.12 75)", flexShrink: 0 }}
@@ -288,7 +288,6 @@ export default function ServiceAreas() {
                   >
                     {s.title}
                   </span>
-                </a>
               </Link>
             ))}
           </div>
