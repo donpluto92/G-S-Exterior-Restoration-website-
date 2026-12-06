@@ -1028,6 +1028,38 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </div>
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: "oklch(0.72 0.12 75 / 0.15)" }}
+                  >
+                    <Clock
+                      size={20}
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    />
+                  </div>
+                  <div>
+                    <div
+                      className="text-xs tracking-widest uppercase mb-0.5"
+                      style={{
+                        fontFamily: "'Barlow Condensed', sans-serif",
+                        fontWeight: 600,
+                        color: "oklch(0.65 0.04 155)",
+                      }}
+                    >
+                      Hours
+                    </div>
+                    <div
+                      className="text-xl font-bold"
+                      style={{
+                        fontFamily: "'Barlow Condensed', sans-serif",
+                        color: "oklch(0.98 0.015 80)",
+                      }}
+                    >
+                      Mon–Fri · 8:00 AM – 6:00 PM
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
